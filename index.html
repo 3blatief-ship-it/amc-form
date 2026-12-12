@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="navy">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,11 +13,45 @@
     /* ===== الإعدادات: غيّر الخط والألوان من هنا ===== */
 :root {
   --font: "Cairo", "Tahoma", "Arial", sans-serif;  /* نوع الخط */
-  --ink: #26332d;
-  --green: #5e7a6c;
-  --green-soft: #e3ebe5;
-  --paper: #f8f7f2;
-  --line: #8fa397;
+  --ink: #1f3029;
+  --muted: #68766f;
+  --green: #527663;
+  --green-dark: #385747;
+  --green-soft: #edf3ef;
+  --paper: #fcfbf7;
+  --line: #d4ded8;
+  --surface: rgba(255, 255, 255, .94);
+  --page-bg-a: #edf1ee;
+  --page-bg-b: #dfe7e2;
+  --accent-rgb: 82, 118, 99;
+}
+
+:root[data-theme="navy"] {
+  --ink: #1d2a3a;
+  --muted: #6f7d8c;
+  --green: #5d738f;
+  --green-dark: #40566f;
+  --green-soft: #edf2f7;
+  --paper: #fbfcfd;
+  --line: #d5dee8;
+  --surface: rgba(255, 255, 255, .96);
+  --page-bg-a: #edf2f6;
+  --page-bg-b: #dce5ee;
+  --accent-rgb: 93, 115, 143;
+}
+
+:root[data-theme="sand"] {
+  --ink: #39372f;
+  --muted: #7c796d;
+  --green: #9a8062;
+  --green-dark: #776149;
+  --green-soft: #f5f0e8;
+  --paper: #fdfbf6;
+  --line: #dfd7c8;
+  --surface: rgba(255, 255, 255, .96);
+  --page-bg-a: #f4f1ea;
+  --page-bg-b: #e8e1d4;
+  --accent-rgb: 154, 128, 98;
 }
 
 * { box-sizing: border-box; }
@@ -25,110 +59,415 @@
 body {
   margin: 0;
   padding: 24px 12px 48px;
-  background: #dfe4e0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(var(--accent-rgb), .16), transparent 24rem),
+    radial-gradient(circle at 88% 92%, rgba(var(--accent-rgb), .12), transparent 22rem),
+    linear-gradient(145deg, var(--page-bg-a) 0%, var(--page-bg-b) 100%);
   color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.6;
+  min-height: 100vh;
 }
 
 .toolbar {
   max-width: 800px;
   margin: 0 auto 16px;
   display: flex;
-  gap: 8px;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.action-toolbar {
+  justify-content: center;
+  margin: 16px auto 0;
+  padding: 14px;
+  border: 1px solid rgba(var(--accent-rgb), .10);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .62);
+  box-shadow: 0 10px 24px rgba(52, 76, 64, .07);
+  backdrop-filter: blur(10px);
+}
+
+.action-toolbar button {
+  min-width: 150px;
 }
 
 button {
   font-family: var(--font);
   font-size: 15px;
   font-weight: 600;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--green);
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--green), var(--green-dark));
   color: #fff;
   cursor: pointer;
-  transition: all .3s ease;
+  box-shadow:
+    0 8px 18px rgba(56, 87, 71, .16),
+    inset 0 1px rgba(255, 255, 255, .18);
+  transition:
+    transform .22s cubic-bezier(.2, .8, .2, 1),
+    box-shadow .22s ease,
+    background .22s ease;
 }
-button:hover { background: #4d6659; }
-button.secondary { background: transparent; color: var(--green); border: 1px solid var(--green); }
+button:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 24px rgba(56, 87, 71, .22),
+    inset 0 1px rgba(255, 255, 255, .18);
+}
+button:active { transform: translateY(0) scale(.98); }
+button.secondary {
+  background: rgba(255, 255, 255, .72);
+  color: var(--green-dark);
+  border-color: rgba(82, 118, 99, .28);
+  box-shadow: 0 6px 16px rgba(56, 87, 71, .08);
+  backdrop-filter: blur(8px);
+}
 button.secondary:hover { background: var(--green-soft); }
 button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid #2f6f50;
-  outline-offset: 2px;
+  outline: 3px solid rgba(82, 118, 99, .18);
+  outline-offset: 3px;
 }
 
 .sheet {
   max-width: 800px;
   margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-radius: 18px;
   background: var(--paper);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
+  box-shadow:
+    0 28px 60px rgba(41, 67, 55, .16),
+    0 8px 22px rgba(41, 67, 55, .08),
+    0 1px 0 rgba(255, 255, 255, .9) inset;
+  animation: sheetEnter .65s cubic-bezier(.16, 1, .3, 1) both;
 }
 
 .head {
-  background: var(--green-soft);
-  border-top: 12px solid var(--green);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.58), transparent 55%),
+    linear-gradient(120deg, #edf4ef, #dde9e1);
+  border-top: 8px solid var(--green);
   text-align: center;
   padding: 28px 24px;
 }
-.head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; }
+.head::after {
+  content: "";
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  left: -140px;
+  bottom: -190px;
+  border-radius: 50%;
+  background: rgba(82, 118, 99, .10);
+  box-shadow: 0 0 0 28px rgba(82, 118, 99, .035);
+}
+.head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; letter-spacing: -.25px; }
 .head h2 { margin: 0 0 8px; font-size: 21px; font-weight: 600; color: var(--green); }
-.head p  { margin: 0; font-size: 14px; }
+.head p  { margin: 0; font-size: 14px; color: var(--muted); }
 
-section { padding: 20px 32px 8px; }
-section h3 { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+section {
+  padding: 20px 32px 8px;
+  border-bottom: 1px solid rgba(143, 163, 151, .14);
+  animation: sectionReveal .55s cubic-bezier(.16, 1, .3, 1) both;
+}
+section:nth-of-type(2) { animation-delay: .12s; }
+section h3 {
+  position: relative;
+  margin: 0 0 16px;
+  padding-right: 14px;
+  font-size: 22px;
+  font-weight: 700;
+}
+section h3::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #789888, var(--green-dark));
+  box-shadow: 0 4px 10px rgba(82, 118, 99, .20);
+}
 
 .row { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
 .row.four { grid-template-columns: repeat(4, 1fr); }
 
 .field { display: block; margin-bottom: 16px; }
-.field span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+.field span { display: block; margin-bottom: 7px; font-size: 14px; font-weight: 700; color: #46584f; }
 
 input, textarea {
   width: 100%;
   font-family: var(--font);
   font-size: 16px;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 0;
+  border-radius: 7px;
   padding: 10px 12px;
-    transition: all .3s ease;
+  box-shadow:
+    0 3px 8px rgba(52, 76, 64, .04),
+    inset 0 1px 2px rgba(52, 76, 64, .02);
+  transition:
+    border-color .22s ease,
+    box-shadow .22s ease,
+    transform .22s ease,
+    background .22s ease;
 
 }
 input { height: 46px; }
 textarea { resize: vertical; }
 
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  -webkit-appearance: none;
+  margin: 0;
+}
+input:hover, textarea:hover {
+  border-color: #aabeb2;
+  box-shadow: 0 5px 14px rgba(52, 76, 64, .07);
+}
+input:focus, textarea:focus {
+  border-color: var(--green);
+  background: #fff;
+  box-shadow:
+    0 0 0 4px rgba(82, 118, 99, .10),
+    0 8px 18px rgba(52, 76, 64, .08);
+  transform: translateY(-1px);
+}
+
 .hint { margin: 0 0 8px; font-size: 13px; }
 .sheet > section:last-child { padding-bottom: 28px; }
 
+@keyframes sheetEnter {
+  from { opacity: 0; transform: translateY(18px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sectionReveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 640px) {
-  .row, .row.four { grid-template-columns: 1fr 1fr; }
-  section { padding: 16px 16px 4px; }
+  body {
+    padding: 0 0 32px;
+    background:
+      linear-gradient(160deg, #eff3f0 0%, #dde7e1 100%);
+  }
+
+  .action-toolbar {
+    max-width: none;
+    margin: 12px 10px 0;
+    padding: 10px;
+  }
+
+  .action-toolbar button {
+    min-width: 0;
+  }
+
+  .toolbar button {
+    flex: 1;
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+
+
+  .sheet {
+    max-width: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .head {
+    border-top-width: 8px;
+    padding: 20px 12px;
+  }
+
+  .head h1 {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .head h2 {
+    font-size: 18px;
+  }
+
+  section {
+    padding: 16px 12px 4px;
+  }
+
+  section h3 {
+    font-size: 19px;
+  }
+
+  .row,
+  .row.four {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  input {
+    height: 48px;
+  }
+
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
+  textarea {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 420px) {
+  .row,
+  .row.four {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }
 
 /* ===== الطباعة: يخفي الأزرار ويجعل النموذج في صفحة A4 ===== */
-@page { size: A4; margin: 12mm; }
+@page { size: A4 portrait; margin: 8mm; }
 
 @media print {
-  body { background: #fff; padding: 0; font-size: 14px; }
+  html, body {
+    width: 100%;
+    height: auto;
+    background: #fff;
+    padding: 0;
+    margin: 0;
+    font-size: 12px;
+    animation: none;
+  }
+
   .no-print { display: none !important; }
-  .sheet { box-shadow: none; max-width: none; background: #fff; }
+  .sheet {
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+    animation: none;
+  }
+
+  .head {
+    border-top-width: 7px;
+    padding: 10px 12px 8px;
+  }
+
+  .head h1 {
+    margin-bottom: 3px;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+
+  .head h2 {
+    margin-bottom: 3px;
+    font-size: 15px;
+  }
+
+  .head p {
+    font-size: 11px;
+  }
+
+  section {
+    padding: 10px 16px 2px;
+  }
+
+  section h3 {
+    margin-bottom: 7px;
+    font-size: 16px;
+  }
+
+  .row,
+  .row.four {
+    gap: 8px;
+  }
+
+  .row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .row.four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .field {
+    margin-bottom: 7px;
+  }
+
+  .field span {
+    margin-bottom: 3px;
+    font-size: 11px;
+  }
+
+  input {
+    height: 34px;
+  }
+
+  input,
+  textarea {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  textarea {
+    min-height: 74px;
+    height: 74px;
+  }
+
   .head, input, textarea {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
-  section { break-inside: avoid; }
+
+  section,
+  .head,
+  .row,
+  .field {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  main,
+  section {
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
 }
   </style>
 </head>
 <body>
-
-  <div class="toolbar no-print">
-    <button type="button" id="printBtn">طباعة النموذج</button>
-    <button type="button" id="clearBtn" class="secondary">مسح الحقول</button>
-  </div>
 
   <main class="sheet">
     <header class="head">
@@ -156,17 +495,17 @@ textarea { resize: vertical; }
 
       <label class="field">
         <span>القسم</span>
-        <input type="text" name="department" placeholder="اكتبي اسم القسم">
+        <input type="text" name="department" placeholder="ادخل اسم القسم">
       </label>
 
       <label class="field">
         <span>اسم الطبيب</span>
-        <input type="text" name="doctor">
+        <input type="text" name="doctor" placeholder="ادخل اسم الطبيب">
       </label>
 
       <label class="field">
         <span>اسم المنسقة</span>
-        <input type="text" name="coordinator">
+        <input type="text" name="coordinator" placeholder="ادخل اسم المنسقة">
       </label>
     </section>
 
@@ -197,6 +536,11 @@ textarea { resize: vertical; }
       </label>
     </section>
   </main>
+
+  <div class="toolbar action-toolbar no-print">
+    <button type="button" id="clearBtn" class="secondary">مسح الحقول</button>
+    <button type="button" id="printBtn">طباعة النموذج</button>
+  </div>
 
   <script>
     // تعبئة تاريخ اليوم واسم اليوم تلقائيًا (يمكن تعديلهما)
