@@ -1,226 +1,2649 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>نموذج المتابعة اليومية لأداء الطبيب</title>
-  <!-- الخط: غيّر اسم الخط من هنا ومن المتغير --font في ملف style.css -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>تقرير الحملة الإعلانية</title>
   <style>
-    /* ===== الإعدادات: غيّر الخط والألوان من هنا ===== */
-:root {
-  --font: "Cairo", "Tahoma", "Arial", sans-serif;  /* نوع الخط */
-  --ink: #26332d;
-  --green: #5e7a6c;
-  --green-soft: #e3ebe5;
-  --paper: #f8f7f2;
-  --line: #8fa397;
-}
+    :root {
+      --navy: #071e5a;
+      --blue: #1f63a9;
+      --border: #d4dce6;
+      --green: #16856c;
+      --text: #13213a;
+      --muted: #68758a;
+      --page-bg: #eef2f6;
+      --toolbar-bg: #fff;
+      --report-bg: #fff;
+      --panel-bg: #f8fbfd;
+      --card-bg: #fbfdff;
+      --card-head-bg: #e9edf3;
+      --row-even-bg: #fafcff;
+      --total-bg: #edf3f8;
+      --input-bg: #fff;
+      
+    }
 
-* { box-sizing: border-box; }
+    
+    body.dark {
+      --navy: #eaf1ff;
+      --blue: #63a5df;
+      --border: #38475f;
+      --green: #62d0b2;
+      --text: #edf3ff;
+      --muted: #b2bfd4;
+      --page-bg: #111827;
+      --toolbar-bg: #182235;
+      --report-bg: #1b2638;
+      --panel-bg: #202d40;
+      --card-bg: #202d40;
+      --card-head-bg: #2a3850;
+      --row-even-bg: #253247;
+      --total-bg: #2a3850;
+      --input-bg: #111827;
+    }
 
-body {
-  margin: 0;
-  padding: 24px 12px 48px;
-  background: #dfe4e0;
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.6;
-}
+    body.palette-teal {
+      --navy: #063d48;
+      --blue: #16848f;
+    }
 
-.toolbar {
-  max-width: 800px;
-  margin: 0 auto 16px;
-  display: flex;
-  gap: 8px;
-}
+    body.palette-purple {
+      --navy: #38215f;
+      --blue: #7a55b8;
+    }
 
-button {
-  font-family: var(--font);
-  font-size: 15px;
-  font-weight: 600;
-  padding: 10px 20px;
-  border: 0;
-  border-radius: 6px;
-  background: var(--green);
-  color: #fff;
-  cursor: pointer;
-  transition: all .3s ease;
-}
-button:hover { background: #4d6659; }
-button.secondary { background: transparent; color: var(--green); border: 1px solid var(--green); }
-button.secondary:hover { background: var(--green-soft); }
-button:focus-visible, input:focus-visible, textarea:focus-visible {
-  outline: 3px solid #2f6f50;
-  outline-offset: 2px;
-}
+    body.dark.palette-teal {
+      --navy: #dff8f7;
+      --blue: #62c6c8;
+    }
 
-.sheet {
-  max-width: 800px;
-  margin: 0 auto;
-  background: var(--paper);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
-}
+    body.dark.palette-purple {
+      --navy: #f2ebff;
+      --blue: #b89aee;
+    }
 
-.head {
-  background: var(--green-soft);
-  border-top: 12px solid var(--green);
-  text-align: center;
-  padding: 28px 24px;
-}
-.head h1 { margin: 0 0 8px; font-size: 28px; font-weight: 700; }
-.head h2 { margin: 0 0 8px; font-size: 21px; font-weight: 600; color: var(--green); }
-.head p  { margin: 0; font-size: 14px; }
+    body.dark th {
+      background: #071f57;
+    }
 
-section { padding: 20px 32px 8px; }
-section h3 { margin: 0 0 16px; font-size: 22px; font-weight: 700; }
+    body.dark .header {
+      background: linear-gradient(135deg, #071e5a, #1f63a9);
+    }
 
-.row { display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
-.row.four { grid-template-columns: repeat(4, 1fr); }
+    * { box-sizing: border-box; }
 
-.field { display: block; margin-bottom: 16px; }
-.field span { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 700; }
+    html,
+    body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
 
-input, textarea {
-  width: 100%;
-  font-family: var(--font);
-  font-size: 16px;
-  color: var(--ink);
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 0;
-  padding: 10px 12px;
-    transition: all .3s ease;
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar,
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
 
-}
-input { height: 46px; }
-textarea { resize: vertical; }
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      font-size: 14px;
+      transition: background-color 280ms ease, color 280ms ease;
+    }
 
-.hint { margin: 0 0 8px; font-size: 13px; }
-.sheet > section:last-child { padding-bottom: 28px; }
+    @keyframes rise-in {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-@media (max-width: 640px) {
-  .row, .row.four { grid-template-columns: 1fr 1fr; }
-  section { padding: 16px 16px 4px; }
-}
+    @keyframes pulse-soft {
+      0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--blue) 0%, transparent); }
+      50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--blue) 10%, transparent); }
+    }
 
-/* ===== الطباعة: يخفي الأزرار ويجعل النموذج في صفحة A4 ===== */
-@page { size: A4; margin: 12mm; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      direction: rtl;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      background: var(--toolbar-bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(7, 30, 90, 0.08);
+    }
 
-@media print {
-  body { background: #fff; padding: 0; font-size: 14px; }
-  .no-print { display: none !important; }
-  .sheet { box-shadow: none; max-width: none; background: #fff; }
-  .head, input, textarea {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  section { break-inside: avoid; }
-}
+    .toolbar-branch label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    @keyframes menu-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-8px) scale(.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes menu-item-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toolbar-menu { position: relative; }
+
+    .menu-toggle {
+      min-width: 132px;
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .menu-toggle::after {
+      content: "⌄";
+      display: inline-block;
+      margin-inline-start: auto;
+      transition: transform 220ms ease;
+    }
+
+    .menu-toggle[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+
+    .toolbar-actions {
+      position: absolute;
+      inset-inline-start: 0;
+      top: calc(100% + 9px);
+      z-index: 60;
+      display: grid;
+      gap: 6px;
+      width: 230px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--toolbar-bg);
+      box-shadow: 0 12px 30px rgba(7, 30, 90, .15);
+    }
+
+    .toolbar-actions:not([hidden]) {
+      transform-origin: top right;
+      animation: menu-reveal 220ms cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .toolbar-actions[hidden] { display: none; }
+
+    .toolbar-actions button {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      justify-content: flex-start;
+      text-align: right;
+    }
+
+    .toolbar-actions:not([hidden]) button {
+      animation: menu-item-reveal 260ms cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .toolbar-actions:not([hidden]) button:nth-child(2) { animation-delay: 25ms; }
+    .toolbar-actions:not([hidden]) button:nth-child(3) { animation-delay: 50ms; }
+    .toolbar-actions:not([hidden]) button:nth-child(4) { animation-delay: 75ms; }
+    .toolbar-actions:not([hidden]) button:nth-child(5) { animation-delay: 100ms; }
+
+    button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px color-mix(in srgb, var(--blue) 20%, transparent);
+    }
+
+    button:active { transform: translateY(0) scale(0.97); }
+
+    .primary { background: var(--blue); color: #fff; }
+    .secondary { background: var(--card-head-bg); color: var(--text); }
+    .theme-toggle { min-width: 116px; }
+
+    .toolbar label {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .toolbar input[type="text"] {
+      width: 150px;
+      margin-inline-start: 6px;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      text-align: center;
+      background: var(--input-bg);
+      color: var(--text);
+    }
+
+    .report {
+      width: 1080px;
+      min-height: 1450px;
+      margin: 18px auto;
+      padding: 26px 28px 32px;
+      background: var(--report-bg);
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-radius: 12px;
+      box-shadow: 0 18px 50px rgba(7, 30, 90, 0.10);
+      animation: rise-in 500ms ease-out both;
+    }
+
+    .header {
+      direction: rtl;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      padding: 14px 24px 12px;
+      border-radius: 7px 7px 2px 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
+      animation: rise-in 420ms ease-out both;
+    }
+
+    .header h1 {
+      margin: 0 0 3px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .header input {
+      border: 0;
+      background: transparent;
+      color: #dfeaff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      width: 120px;
+      text-align: left;
+      direction: ltr;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      direction: rtl;
+    }
+
+    .header-meta input {
+      direction: rtl;
+      text-align: right;
+    }
+
+    .header .date-picker {
+      width: 166px;
+      min-width: 166px;
+      padding: 6px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      color-scheme: dark;
+      direction: ltr;
+      text-align: center;
+    }
+
+    .header .date-picker::-webkit-calendar-picker-indicator {
+      cursor: pointer;
+      opacity: 0.9;
+    }
+
+    .header-meta .branch-input {
+      width: 150px;
+      padding: 5px 7px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .kpis {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .kpi {
+      min-height: 92px;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 280ms ease;
+      animation: rise-in 480ms ease-out both;
+    }
+
+    .kpi:nth-child(2) { animation-delay: 70ms; }
+    .kpi:nth-child(3) { animation-delay: 140ms; }
+    .kpi:nth-child(4) { animation-delay: 210ms; }
+
+    .kpi:hover {
+      transform: translateY(-4px);
+      border-color: var(--blue);
+      box-shadow: 0 10px 24px color-mix(in srgb, var(--blue) 14%, transparent);
+    }
+
+    .kpi strong {
+      color: var(--navy);
+      font-size: 29px;
+      line-height: 1;
+    }
+
+    .kpi span {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .kpi.success strong { color: var(--green); }
+
+    .section-title {
+      direction: rtl;
+      margin: 20px 0 8px;
+      padding-right: 10px;
+      border-right: 5px solid var(--blue);
+      color: var(--navy);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      direction: rtl;
+    }
+
+    th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+      transition: background-color 220ms ease, color 220ms ease;
+    }
+
+    tbody tr:nth-child(even) td { background: var(--row-even-bg); }
+    tbody tr:not(.total-row) { animation: rise-in 360ms ease-out both; }
+    tbody tr:nth-child(2) { animation-delay: 40ms; }
+    tbody tr:nth-child(3) { animation-delay: 80ms; }
+    tbody tr:nth-child(4) { animation-delay: 120ms; }
+    tbody tr:nth-child(5) { animation-delay: 160ms; }
+    tbody tr:hover td { background: color-mix(in srgb, var(--blue) 8%, var(--report-bg)); }
+    tbody tr.total-row td {
+      background: var(--total-bg);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .doctor-grid {
+      direction: rtl;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .doctor-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card-bg);
+      overflow: hidden;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background-color 280ms ease;
+      animation: rise-in 420ms ease-out both;
+    }
+
+    .doctor-card:nth-child(2) { animation-delay: 50ms; }
+    .doctor-card:nth-child(3) { animation-delay: 100ms; }
+    .doctor-card:nth-child(4) { animation-delay: 150ms; }
+    .doctor-card:nth-child(5) { animation-delay: 200ms; }
+
+    .doctor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--blue) 12%, transparent);
+    }
+
+    .doctor-card.best {
+      border: 2px solid var(--blue);
+      box-shadow: 0 3px 10px color-mix(in srgb, var(--blue) 25%, transparent);
+      animation: rise-in 420ms ease-out both, pulse-soft 2.4s ease-in-out 1.2s 1;
+    }
+
+    .doctor-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-head-bg);
+      padding: 7px 9px;
+    }
+
+    .doctor-name {
+      width: 180px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--navy);
+      font-family: inherit;
+      font-weight: 800;
+      text-align: right;
+      direction: rtl;
+    }
+
+    .doctor-name:focus,
+    .number-input:focus,
+    .toolbar input:focus,
+    .header input:focus {
+      outline: 3px solid color-mix(in srgb, var(--blue) 22%, transparent);
+      border-color: var(--blue);
+      transition: outline 160ms ease, border-color 160ms ease;
+    }
+
+    .doctor-total {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .number-input {
+      width: 58px;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 5px 3px;
+      background: var(--input-bg);
+      color: var(--text);
+      font-family: inherit;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 60px;
+      padding: 5px 8px 7px;
+      row-gap: 2px;
+      align-items: center;
+    }
+
+    .status-grid label {
+      padding: 4px 4px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .status-grid .number-input {
+      width: 52px;
+      justify-self: end;
+    }
+
+    .remove-doctor {
+      padding: 3px 7px;
+      background: transparent;
+      color: #a12b2b;
+      font-size: 16px;
+    }
+
+    .rate-badge {
+      display: inline-block;
+      margin-inline-start: 5px;
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    .recommendations {
+      direction: rtl;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin-top: 15px;
+      padding: 10px 14px;
+      animation: rise-in 500ms ease-out both;
+    }
+
+    .recommendations h3 {
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .editable-area {
+      width: 100%;
+      min-height: 80px;
+      border: 0;
+      resize: vertical;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      line-height: 1.65;
+    }
+
+    .print-recommendations { display: none; }
+
+    @media (max-width: 1120px) {
+      .report { width: calc(100% - 24px); }
+    }
+
+    @media (max-width: 800px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .doctor-grid { grid-template-columns: 1fr; }
+      .toolbar { position: static; align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      body {
+        --text: #13213a;
+        --muted: #68758a;
+        --border: #d4dce6;
+        --report-bg: #fff;
+        --panel-bg: #f8fbfd;
+        --card-bg: #fbfdff;
+        --card-head-bg: #e9edf3;
+        --row-even-bg: #fafcff;
+        --total-bg: #edf3f8;
+        --input-bg: #fff;
+        background: #fff;
+      }
+      .toolbar { display: none; }
+      .report {
+        width: 194mm;
+        min-height: 275mm;
+        margin: 0;
+        padding: 0;
+      }
+      .remove-doctor { display: none; }
+      input, textarea { border: 0 !important; box-shadow: none !important; }
+    }
+  </style>
+  <style id="premium-theme">
+    :root {
+      --ink: #172033;
+      --surface: #ffffff;
+      --surface-2: #f4f7fb;
+      --line: #e5eaf2;
+      --brand: #2859d9;
+      --brand-strong: #1748c3;
+      --brand-soft: #edf3ff;
+      --success: #15a67a;
+      --danger: #d84c63;
+      --shadow: 0 18px 50px rgba(31, 45, 76, .10);
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(40, 89, 217, .08), transparent 24rem),
+        radial-gradient(circle at 88% 92%, rgba(31, 174, 145, .07), transparent 22rem),
+        #f2f5f9;
+      color: var(--ink);
+    }
+
+    body.dark {
+      --ink: #edf3ff;
+      --surface: #171d29;
+      --surface-2: #202737;
+      --line: #30394a;
+      --brand: #72a0ff;
+      --brand-strong: #9abaff;
+      --brand-soft: #242f43;
+      --success: #56d8ad;
+      --danger: #ff7f91;
+      --shadow: 0 20px 55px rgba(0, 0, 0, .28);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(114, 160, 255, .10), transparent 26rem),
+        radial-gradient(circle at 88% 92%, rgba(85, 216, 173, .07), transparent 24rem),
+        #0f1420;
+    }
+
+    body.palette-teal {
+      --brand: #16848f;
+      --brand-strong: #0d6872;
+      --brand-soft: #eaf8f7;
+    }
+
+    body.palette-purple {
+      --brand: #7a55b8;
+      --brand-strong: #62409a;
+      --brand-soft: #f3effa;
+    }
+
+    body.dark.palette-teal {
+      --brand: #62c6c8;
+      --brand-strong: #92dedf;
+      --brand-soft: #20383c;
+    }
+
+    body.dark.palette-purple {
+      --brand: #b89aee;
+      --brand-strong: #d0bcf7;
+      --brand-soft: #352b49;
+    }
+
+    .toolbar {
+      min-height: 72px;
+      padding: 11px clamp(14px, 3vw, 36px);
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 8px 28px rgba(31, 45, 76, .05);
+    }
+
+    body.dark .toolbar {
+      background: rgba(23, 29, 41, .92);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .16);
+    }
+
+    .toolbar label {
+      color: var(--ink);
+    }
+
+    .toolbar input[type="text"] {
+      height: 38px;
+      min-width: 138px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-2);
+      color: var(--ink);
+      box-shadow: inset 0 1px 2px rgba(31, 45, 76, .04);
+    }
+
+    .toolbar-actions { align-items: center; }
+
+    button {
+      height: 40px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      letter-spacing: 0;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 20px color-mix(in srgb, var(--brand) 18%, transparent);
+    }
+
+    .secondary {
+      border-color: var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--brand) 24%, transparent);
+    }
+
+    .report {
+      width: min(1120px, calc(100% - 36px));
+      min-height: 0;
+      margin: 28px auto 44px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .header {
+      min-height: 120px;
+      border-radius: 18px;
+      padding: 24px 30px;
+      color: #fff;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.09), transparent 32%),
+        linear-gradient(135deg, var(--brand-strong), var(--brand));
+      box-shadow: 0 14px 28px color-mix(in srgb, var(--brand) 22%, transparent);
+    }
+
+    body.dark .header,
+    body.dark th {
+      background: linear-gradient(135deg, #1f2f4d, var(--brand));
+    }
+
+    .header h1 {
+      font-size: 27px;
+      letter-spacing: -.5px;
+    }
+
+    .header input {
+      color: #fff;
+      width: auto;
+      min-width: 112px;
+    }
+
+    .header-meta {
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .header-meta input {
+      width: 138px;
+      border-radius: 7px;
+    }
+
+    .kpis {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 16px 0 22px;
+    }
+
+    .kpi {
+      min-height: 118px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+      box-shadow: none;
+      position: relative;
+    }
+
+    .kpi::before {
+      content: "";
+      width: 42px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--brand);
+      position: absolute;
+      top: 12px;
+      right: 16px;
+    }
+
+    .kpi strong {
+      color: var(--ink);
+      font-size: 34px;
+      font-weight: 850;
+      direction: ltr;
+    }
+
+    .kpi span {
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    .kpi.success {
+      background: color-mix(in srgb, var(--success) 7%, var(--surface));
+    }
+
+    .kpi.success::before { background: var(--success); }
+    .kpi.success strong { color: var(--success); }
+
+    .section-title {
+      margin: 20px 2px 10px;
+      padding: 0 12px 0 0;
+      border-right: 4px solid var(--brand);
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .section-hint {
+      margin: -4px 2px 14px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    table {
+      border-spacing: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    th {
+      height: 48px;
+      border: 0;
+      background: var(--brand-strong);
+      color: #fff;
+      font-size: 12.5px;
+    }
+
+    th, td {
+      border: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:nth-child(even) td { background: var(--surface-2); }
+    tbody tr:not(.total-row):hover td {
+      background: var(--brand-soft);
+    }
+
+    tbody tr.total-row td {
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+    }
+
+    .doctor-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .doctor-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: 0 8px 22px rgba(31, 45, 76, .04);
+    }
+
+    body.dark .doctor-card {
+      box-shadow: 0 8px 22px rgba(0, 0, 0, .12);
+    }
+
+    .doctor-card.best {
+      border: 1px solid var(--brand);
+      box-shadow: 0 12px 30px color-mix(in srgb, var(--brand) 16%, transparent);
+    }
+
+    .doctor-head {
+      min-height: 58px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+
+    .doctor-name {
+      min-width: 0;
+      height: 38px;
+      width: 52%;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      color: var(--ink);
+    }
+
+    .doctor-name:hover,
+    .doctor-name:focus {
+      border-color: var(--line);
+      background: var(--surface);
+    }
+
+    .doctor-total { color: var(--muted); }
+
+    .number-input {
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .number-input:focus,
+    .toolbar input:focus,
+    .header input:focus {
+      border-color: var(--brand);
+      outline: 3px solid color-mix(in srgb, var(--brand) 14%, transparent);
+    }
+
+    .status-grid {
+      grid-template-columns: 1fr 56px;
+      padding: 8px 10px 10px;
+      row-gap: 4px;
+    }
+
+    .status-grid label {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      border-bottom: 0;
+      border-radius: 7px;
+      color: var(--muted);
+    }
+
+    .status-grid label:nth-of-type(odd) { background: transparent; }
+    .status-grid .number-input { justify-self: stretch; width: 56px; }
+
+    .remove-doctor {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--danger);
+    }
+
+    .rate-badge {
+      margin-right: auto;
+      margin-inline-start: 8px;
+      min-width: 38px;
+      text-align: center;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      padding: 3px 7px;
+    }
+
+    .recommendations {
+      margin-top: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface-2);
+      padding: 16px 18px;
+    }
+
+    .recommendations h3 {
+      color: var(--ink);
+    }
+
+    .editable-area {
+      color: var(--ink);
+    }
+
+    @media (max-width: 900px) {
+      .toolbar {
+        position: relative;
+        align-items: stretch;
+      }
+      .toolbar > div:first-child {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+      }
+      .toolbar label { display: grid; gap: 5px; }
+      .toolbar input[type="text"] { width: 100%; min-width: 0; }
+      .header { align-items: flex-start; flex-direction: column; gap: 14px; }
+      .header-meta { flex-wrap: wrap; }
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .doctor-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .report { width: calc(100% - 16px); margin: 8px auto 24px; border-radius: 16px; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .doctor-grid { grid-template-columns: 1fr; }
+      .toolbar { padding: 10px; }
+      .toolbar-actions { width: 100%; }
+      .toolbar-actions button { flex: 1 1 auto; }
+      .header-meta { width: 100%; }
+      .header-meta > div { width: 100%; }
+      .header-meta input { width: 100%; }
+      .header-meta .date-picker { width: 100%; min-width: 0; }
+    }
+
+    @media print {
+      body { background: #fff !important; }
+      .report {
+        width: 194mm;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+  <style id="soft-depth">
+    :root {
+      --elevation-page:
+        0 2px 6px rgba(24, 39, 75, .04),
+        0 18px 48px rgba(24, 39, 75, .10),
+        0 42px 90px rgba(24, 39, 75, .06);
+      --elevation-card:
+        0 2px 4px rgba(24, 39, 75, .035),
+        0 8px 18px rgba(24, 39, 75, .055);
+      --elevation-hover:
+        0 4px 8px rgba(24, 39, 75, .04),
+        0 18px 34px rgba(24, 39, 75, .12);
+      --ease-smooth: cubic-bezier(.2, .75, .25, 1);
+    }
+
+    body.dark {
+      --elevation-page:
+        0 2px 8px rgba(0, 0, 0, .16),
+        0 18px 42px rgba(0, 0, 0, .20),
+        0 38px 74px rgba(0, 0, 0, .12);
+      --elevation-card:
+        0 1px 3px rgba(0, 0, 0, .12),
+        0 7px 18px rgba(0, 0, 0, .14);
+      --elevation-hover:
+        0 3px 8px rgba(0, 0, 0, .16),
+        0 14px 28px rgba(0, 0, 0, .20);
+    }
+
+    body,
+    .toolbar,
+    .report,
+    .header,
+    .kpi,
+    .doctor-card,
+    .doctor-head,
+    .recommendations,
+    th,
+    td,
+    button,
+    input,
+    textarea {
+      transition-timing-function: var(--ease-smooth);
+    }
+
+    .toolbar {
+      box-shadow: 0 8px 26px rgba(24, 39, 75, .065);
+    }
+
+    body.dark .toolbar {
+      box-shadow: 0 5px 18px rgba(0, 0, 0, .16);
+    }
+
+    .report {
+      position: relative;
+      box-shadow: var(--elevation-page);
+      transform: translateZ(0);
+      transition: box-shadow 420ms var(--ease-smooth), background-color 300ms var(--ease-smooth);
+    }
+
+    .header {
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 8px 16px color-mix(in srgb, var(--brand) 17%, transparent),
+        0 22px 40px color-mix(in srgb, var(--brand) 18%, transparent),
+        inset 0 1px 0 rgba(255, 255, 255, .24),
+        inset 0 -1px 0 rgba(0, 0, 0, .08);
+      transition: box-shadow 350ms var(--ease-smooth), filter 350ms var(--ease-smooth);
+    }
+
+    body.dark .header {
+      box-shadow:
+        0 5px 14px rgba(0, 0, 0, .16),
+        0 16px 30px rgba(0, 0, 0, .12),
+        inset 0 1px 0 rgba(255, 255, 255, .12),
+        inset 0 -1px 0 rgba(0, 0, 0, .10);
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, .10) 48%, transparent 72%);
+      opacity: .7;
+    }
+
+    .kpi {
+      box-shadow: var(--elevation-card);
+      transform: translateY(0);
+      will-change: transform;
+      transition:
+        transform 360ms var(--ease-smooth),
+        box-shadow 360ms var(--ease-smooth),
+        border-color 300ms var(--ease-smooth),
+        background-color 300ms var(--ease-smooth);
+    }
+
+    .kpi:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--elevation-hover);
+    }
+
+    .doctor-card {
+      position: relative;
+      box-shadow: var(--elevation-card);
+      transform: translateY(0);
+      will-change: transform;
+      transition:
+        transform 360ms var(--ease-smooth),
+        box-shadow 360ms var(--ease-smooth),
+        border-color 300ms var(--ease-smooth),
+        background-color 300ms var(--ease-smooth);
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--elevation-hover);
+    }
+
+    .doctor-card.best {
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--brand) 16%, transparent),
+        0 5px 12px color-mix(in srgb, var(--brand) 9%, transparent),
+        0 18px 34px color-mix(in srgb, var(--brand) 12%, transparent);
+    }
+
+    .doctor-card.best:hover {
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--brand) 22%, transparent),
+        0 8px 16px color-mix(in srgb, var(--brand) 12%, transparent),
+        0 24px 42px color-mix(in srgb, var(--brand) 18%, transparent);
+    }
+
+    body.dark .doctor-card.best,
+    body.dark .doctor-card.best:hover {
+      border-color: color-mix(in srgb, var(--brand) 58%, var(--line));
+      box-shadow:
+        0 0 0 1px rgba(114, 160, 255, .08),
+        0 8px 20px rgba(0, 0, 0, .16);
+    }
+
+    body.dark .kpi,
+    body.dark .doctor-card {
+      border-color: rgba(180, 198, 228, .11);
+    }
+
+    body.dark .kpi:hover,
+    body.dark .doctor-card:hover {
+      border-color: rgba(180, 198, 228, .20);
+    }
+
+    body.dark .primary {
+      box-shadow: 0 4px 12px color-mix(in srgb, var(--brand) 16%, transparent);
+    }
+
+    body.dark button:hover {
+      box-shadow: 0 6px 16px rgba(0, 0, 0, .18);
+    }
+
+    .doctor-head {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38);
+      transition: background-color 300ms var(--ease-smooth);
+    }
+
+    .number-input,
+    .toolbar input[type="text"],
+    .header input,
+    .doctor-name,
+    .editable-area {
+      transition:
+        background-color 260ms var(--ease-smooth),
+        border-color 220ms var(--ease-smooth),
+        box-shadow 220ms var(--ease-smooth),
+        color 220ms var(--ease-smooth);
+    }
+
+    .number-input:hover,
+    .toolbar input[type="text"]:hover {
+      border-color: color-mix(in srgb, var(--brand) 36%, var(--line));
+    }
+
+    .secondary {
+      box-shadow: 0 2px 5px rgba(24, 39, 75, .045);
+    }
+
+    .primary {
+      box-shadow:
+        0 3px 7px color-mix(in srgb, var(--brand) 18%, transparent),
+        0 9px 18px color-mix(in srgb, var(--brand) 20%, transparent);
+    }
+
+    .report {
+      padding: clamp(18px, 2.4vw, 28px);
+    }
+
+    .kpis {
+      gap: 18px;
+      margin: 22px 0 34px;
+    }
+
+    .section-title {
+      margin: 30px 2px 14px;
+    }
+
+    .report table {
+      margin-bottom: 26px;
+    }
+
+    .doctor-grid {
+      gap: 20px;
+      margin-top: 16px;
+      margin-bottom: 30px;
+    }
+
+    .doctor-card {
+      padding-bottom: 5px;
+    }
+
+    .status-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 9px;
+      row-gap: 7px;
+      padding: 12px 14px 14px;
+    }
+
+    .status-entry {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 64px 32px;
+      align-items: center;
+      gap: 7px;
+      width: 100%;
+    }
+
+    .status-name {
+      min-width: 0;
+      width: 100%;
+      height: 34px;
+      padding: 5px 9px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 12px;
+      text-align: right;
+    }
+
+    .status-name:focus {
+      border-color: var(--brand);
+      outline: 3px solid color-mix(in srgb, var(--brand) 14%, transparent);
+    }
+
+    .status-entry .number-input {
+      width: 64px;
+      justify-self: stretch;
+    }
+
+    .remove-status {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--danger);
+      font-size: 17px;
+    }
+
+    .add-status {
+      width: 100%;
+      min-height: 36px;
+      border: 1px dashed color-mix(in srgb, var(--brand) 42%, var(--line));
+      border-radius: 9px;
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+      font-size: 12px;
+    }
+
+    .contact-summary {
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .recommendations {
+      margin-top: 30px;
+    }
+
+    @media (hover: none) {
+      .kpi:hover,
+      .doctor-card:hover,
+      button:hover {
+        transform: none;
+        box-shadow: var(--elevation-card);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kpi,
+      .doctor-card,
+      .report,
+      .header,
+      button {
+        will-change: auto;
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .kpis { gap: 14px; margin-bottom: 28px; }
+      .doctor-grid { gap: 16px; }
+      .report table { margin-bottom: 22px; }
+    }
+
+    @media (max-width: 620px) {
+      .report { padding: 14px; }
+      .kpis { gap: 10px; margin: 16px 0 24px; }
+      .section-title { margin-top: 24px; }
+      .doctor-grid { gap: 14px; margin-top: 12px; }
+      .status-grid { row-gap: 5px; padding: 10px; }
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      html,
+      body,
+      body.dark,
+      body.palette-teal,
+      body.palette-purple {
+        --ink: #172033 !important;
+        --surface: #ffffff !important;
+        --surface-2: #f4f7fb !important;
+        --line: #e1e7f0 !important;
+        --brand: #2859d9 !important;
+        --brand-strong: #1748c3 !important;
+        --brand-soft: #edf3ff !important;
+        --success: #11835f !important;
+        --danger: #b4233b !important;
+        color: #172033 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body *,
+      body *::before,
+      body *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .toolbar { display: none !important; }
+
+      .report {
+        width: 194mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: #ffffff !important;
+        color: #172033 !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+      }
+
+      .header,
+      body.dark .report .header,
+      body.dark.palette-teal .report .header,
+      body.dark.palette-purple .report .header {
+        color: #ffffff !important;
+        background: linear-gradient(135deg, #1748c3, #3974eb) !important;
+        box-shadow: none !important;
+      }
+
+      th,
+      body.dark th {
+        color: #ffffff !important;
+        background: #1748c3 !important;
+      }
+
+      .kpi,
+      .doctor-card,
+      .recommendations {
+        color: #172033 !important;
+        background: #f4f7fb !important;
+        border-color: #e1e7f0 !important;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+
+      .kpi.success {
+        background: #eaf7f1 !important;
+      }
+
+      .kpi.success strong,
+      .rate-badge {
+        color: #11835f !important;
+      }
+
+      .doctor-head,
+      tbody tr:nth-child(even) td {
+        background: #f4f7fb !important;
+      }
+
+      tbody tr.total-row td {
+        color: #1748c3 !important;
+        background: #edf3ff !important;
+      }
+
+      .section-title,
+      .recommendations h3 {
+        color: #172033 !important;
+      }
+
+      .remove-doctor,
+      .remove-status,
+      .add-status { display: none !important; }
+      input, textarea { box-shadow: none !important; }
+
+      #recommendationsText { display: none !important; }
+
+      .print-recommendations {
+        display: block !important;
+        width: 100%;
+        min-height: 0;
+        height: auto;
+        overflow: visible;
+        resize: none;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #172033 !important;
+        background: transparent !important;
+        font: inherit;
+        line-height: 1.75;
+        page-break-inside: auto;
+        break-inside: auto;
+      }
+
+      .report,
+      .header::after,
+      .kpi,
+      .doctor-card,
+      button {
+        box-shadow: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+  <style id="dark-polish">
+    @keyframes dark-enter {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media screen {
+      body.dark {
+        --ink: #e8eef9;
+        --surface: #171f2d;
+        --surface-2: #1d293a;
+        --line: rgba(165, 186, 218, .14);
+        --brand-soft: color-mix(in srgb, var(--brand) 12%, #172334);
+        --elevation-page:
+          0 0 0 1px rgba(165, 186, 218, .045),
+          0 18px 48px rgba(3, 10, 22, .17);
+        --elevation-card:
+          0 0 0 1px rgba(165, 186, 218, .035),
+          0 7px 18px rgba(3, 10, 22, .12);
+        --elevation-hover:
+          0 0 0 1px color-mix(in srgb, var(--brand) 18%, transparent),
+          0 12px 26px rgba(3, 10, 22, .16);
+        background:
+          radial-gradient(ellipse at 14% 0%, color-mix(in srgb, var(--brand) 13%, transparent), transparent 34rem),
+          radial-gradient(ellipse at 92% 70%, rgba(84, 191, 170, .045), transparent 30rem),
+          #101722;
+        transition: background 500ms ease, color 350ms ease;
+      }
+
+      body.dark .toolbar {
+        background: rgba(20, 29, 43, .92);
+        border-bottom: 1px solid rgba(165, 186, 218, .12);
+        box-shadow: 0 5px 18px rgba(3, 10, 22, .12);
+      }
+
+      body.dark .report {
+        background: linear-gradient(160deg, #182231, #151e2b 62%);
+        border-color: rgba(165, 186, 218, .12);
+        box-shadow: var(--elevation-page);
+      }
+
+      body.dark .header {
+        background:
+          radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .13), transparent 42%),
+          linear-gradient(125deg, #233754, color-mix(in srgb, var(--brand) 74%, #17253a));
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, .14),
+          0 10px 24px color-mix(in srgb, var(--brand) 10%, transparent);
+      }
+
+      body.dark .kpi {
+        background: linear-gradient(145deg, #202c3e, #1a2535);
+        border-color: rgba(165, 186, 218, .12);
+        box-shadow: var(--elevation-card);
+        transition:
+          transform 340ms cubic-bezier(.2, .75, .25, 1),
+          box-shadow 340ms cubic-bezier(.2, .75, .25, 1),
+          border-color 280ms ease,
+          background 350ms ease;
+      }
+
+      body.dark .kpi:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--brand) 34%, var(--line));
+        box-shadow: var(--elevation-hover);
+      }
+
+      body.dark .kpi strong { color: #f0f4fc; }
+      body.dark .kpi.success {
+        background: linear-gradient(145deg, #1b3435, #1a2c34);
+        border-color: rgba(86, 216, 173, .17);
+      }
+      body.dark .kpi.success strong { color: #71d8b5; }
+
+      body.dark .section-title {
+        color: #eaf0fb;
+        border-right-color: var(--brand);
+      }
+
+      body.dark table {
+        border-color: rgba(165, 186, 218, .12);
+        background: #182231;
+      }
+
+      body.dark th {
+        background: linear-gradient(110deg, #283c5a, color-mix(in srgb, var(--brand) 55%, #1b2b42));
+        color: #f4f7ff;
+      }
+
+      body.dark td {
+        color: #dce5f3;
+        border-bottom-color: rgba(165, 186, 218, .09);
+      }
+
+      body.dark tbody tr:nth-child(even) td {
+        background: rgba(142, 166, 203, .045);
+      }
+
+      body.dark tbody tr:not(.total-row):hover td {
+        background: color-mix(in srgb, var(--brand) 10%, #1a2534);
+      }
+
+      body.dark tbody tr.total-row td {
+        color: #eaf1ff;
+        background: color-mix(in srgb, var(--brand) 15%, #1b2738);
+      }
+
+      body.dark .doctor-card {
+        background: linear-gradient(155deg, #1d293a, #192434);
+        border-color: rgba(165, 186, 218, .13);
+        box-shadow: var(--elevation-card);
+        transition:
+          transform 360ms cubic-bezier(.2, .75, .25, 1),
+          box-shadow 360ms cubic-bezier(.2, .75, .25, 1),
+          border-color 280ms ease,
+          background 350ms ease;
+        animation: none;
+      }
+
+      body.dark .doctor-card:hover {
+        transform: translateY(-3px);
+        border-color: color-mix(in srgb, var(--brand) 32%, var(--line));
+        box-shadow: var(--elevation-hover);
+      }
+
+      body.dark .doctor-card.entering {
+        animation: dark-enter 540ms cubic-bezier(.2, .75, .25, 1) both;
+      }
+
+      body.dark .doctor-card.best {
+        border-color: color-mix(in srgb, var(--brand) 58%, rgba(165, 186, 218, .2));
+        background: linear-gradient(155deg, color-mix(in srgb, var(--brand) 10%, #1d293a), #192434);
+        box-shadow:
+          0 0 0 1px color-mix(in srgb, var(--brand) 10%, transparent),
+          0 8px 22px rgba(3, 10, 22, .13);
+      }
+
+      body.dark .doctor-card.best:hover {
+        box-shadow: var(--elevation-hover);
+      }
+
+      body.dark .doctor-head {
+        background: rgba(137, 161, 197, .065);
+        border-bottom-color: rgba(165, 186, 218, .10);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .035);
+      }
+
+      body.dark .doctor-name { color: #edf3fd; }
+      body.dark .doctor-total,
+      body.dark .status-grid label,
+      body.dark .contact-summary { color: #aebbd0; }
+
+      body.dark .number-input,
+      body.dark .status-name,
+      body.dark .toolbar input[type="text"] {
+        background: #131d2b;
+        border-color: rgba(165, 186, 218, .16);
+        color: #e8eef9;
+      }
+
+      body.dark .number-input:focus,
+      body.dark .status-name:focus,
+      body.dark .toolbar input[type="text"]:focus {
+        border-color: color-mix(in srgb, var(--brand) 68%, white);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 15%, transparent);
+      }
+
+      body.dark .add-status {
+        background: color-mix(in srgb, var(--brand) 10%, #172334);
+        border-color: color-mix(in srgb, var(--brand) 30%, var(--line));
+        color: color-mix(in srgb, var(--brand) 76%, white);
+      }
+
+      body.dark .rate-badge {
+        background: rgba(83, 203, 169, .12);
+        color: #79d9b8;
+      }
+
+      body.dark .recommendations {
+        background: linear-gradient(145deg, #1c2839, #182332);
+        border-color: rgba(165, 186, 218, .12);
+      }
+
+      body.dark .recommendations h3 { color: #eaf0fb; }
+      body.dark .editable-area { color: #dce5f3; }
+
+      body.dark .secondary {
+        background: #202b3c;
+        border-color: rgba(165, 186, 218, .13);
+        color: #dce5f3;
+        box-shadow: 0 2px 6px rgba(3, 10, 22, .10);
+      }
+
+      body.dark .primary {
+        background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 74%, #314866), var(--brand));
+        color: #101927;
+        box-shadow: 0 5px 14px color-mix(in srgb, var(--brand) 13%, transparent);
+      }
+
+      body.dark button {
+        transition:
+          transform 240ms cubic-bezier(.2, .75, .25, 1),
+          box-shadow 260ms ease,
+          border-color 240ms ease,
+          background 300ms ease;
+      }
+
+      body.dark button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 7px 18px rgba(3, 10, 22, .14);
+      }
+
+      body.dark .section-title,
+      body.dark .section-hint,
+      body.dark .kpi,
+      body.dark .recommendations {
+        animation: dark-enter 500ms cubic-bezier(.2, .75, .25, 1) both;
+      }
+
+      body.dark .kpi:nth-child(2) { animation-delay: 70ms; }
+      body.dark .kpi:nth-child(3) { animation-delay: 140ms; }
+      body.dark .kpi:nth-child(4) { animation-delay: 210ms; }
+      body.dark .doctor-card:nth-child(2).entering { animation-delay: 55ms; }
+      body.dark .doctor-card:nth-child(3).entering { animation-delay: 110ms; }
+      body.dark .doctor-card:nth-child(4).entering { animation-delay: 165ms; }
+      body.dark .doctor-card:nth-child(5).entering { animation-delay: 220ms; }
+
+      body.dark {
+        --elevation-page: none;
+        --elevation-card: none;
+        --elevation-hover: none;
+        background: #111821;
+      }
+
+      body.dark .toolbar {
+        box-shadow: none;
+        background: #151e2a;
+      }
+
+      body.dark .report {
+        background: #171f2c;
+        border-color: rgba(165, 186, 218, .12);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+      }
+
+      body.dark .header {
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13);
+      }
+
+      body.dark .kpi,
+      body.dark .doctor-card,
+      body.dark .recommendations {
+        box-shadow: none;
+      }
+
+      body.dark .kpi {
+        background: #1d2938;
+      }
+
+      body.dark .doctor-card {
+        background: #1b2635;
+      }
+
+      body.dark .kpi:hover,
+      body.dark .doctor-card:hover,
+      body.dark .doctor-card.best,
+      body.dark .doctor-card.best:hover {
+        box-shadow: none;
+      }
+
+      body.dark .doctor-card.best {
+        border-color: color-mix(in srgb, var(--brand) 62%, #46536a);
+        background: #202b3b;
+      }
+
+      body.dark .doctor-head {
+        background: #202b3a;
+        box-shadow: none;
+      }
+
+      body.dark .recommendations {
+        background: #1b2635;
+      }
+
+      body.dark th {
+        background: #2a3b55;
+      }
+
+      body.dark .secondary,
+      body.dark .primary,
+      body.dark .primary:hover,
+      body.dark .secondary:hover,
+      body.dark button:hover {
+        box-shadow: none;
+      }
+
+      body.dark .primary {
+        background: var(--brand);
+        color: #111821;
+      }
+    }
+
+    input[type="number"] {
+      appearance: textfield;
+      -moz-appearance: textfield;
+      min-width: 68px;
+      padding: 6px 9px;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      text-align: center;
+      direction: ltr;
+      unicode-bidi: isolate;
+      cursor: text;
+      transition: background-color 240ms ease, border-color 200ms ease, box-shadow 200ms ease, color 200ms ease;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      margin: 0;
+      -webkit-appearance: none;
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--brand) !important;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+    }
+
+    .status-entry {
+      grid-template-columns: minmax(0, 1fr) 76px 32px;
+      gap: 8px;
+    }
+
+    .status-entry .number-input {
+      width: 76px;
+      min-width: 76px;
+    }
+
+    .doctor-total .number-input {
+      width: 72px;
+      min-width: 72px;
+    }
+
+    .toolbar-branch { flex: 1; }
+    .toolbar-menu { flex: 0 0 auto; }
+
+    .toolbar-branch label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.dark .toolbar-actions {
+      border-color: rgba(165, 186, 218, .14);
+      background: color-mix(in srgb, #151e2a 94%, transparent);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
+    }
+
+    body.dark .menu-toggle {
+      background: var(--brand);
+      color: #111821;
+    }
+
+    .menu-toggle {
+      display: flex;
+      width: 48px;
+      min-width: 48px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--brand) 24%, var(--line));
+      border-radius: 13px;
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 5px 14px color-mix(in srgb, var(--brand) 18%, transparent);
+    }
+
+    .menu-toggle:hover,
+    .menu-toggle[aria-expanded="true"] {
+      box-shadow: 0 8px 18px color-mix(in srgb, var(--brand) 26%, transparent);
+    }
+
+    .menu-toggle:focus-visible {
+      outline: 3px solid color-mix(in srgb, var(--brand) 35%, transparent);
+      outline-offset: 3px;
+    }
+
+    .menu-icon {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto;
+    }
+
+    .menu-toggle::after {
+      content: none;
+    }
+
+    .menu-icon path {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-line-top {
+      transform: translateY(5px) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-line-middle {
+      opacity: 0;
+    }
+
+    .menu-toggle[aria-expanded="true"] .menu-line-bottom {
+      transform: translateY(-5px) rotate(-45deg);
+    }
+
+    .toolbar-actions {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+      width: 252px;
+      padding: 9px;
+      gap: 6px;
+      border-color: color-mix(in srgb, var(--brand) 18%, var(--line));
+      border-radius: 16px;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--brand) 5%, transparent),
+        0 16px 36px rgba(20, 34, 58, .2);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+
+    .toolbar-actions:not([hidden]) {
+      transform-origin: top left;
+    }
+
+    .toolbar-actions button {
+      min-height: 42px;
+      border-radius: 11px;
+      padding: 9px 12px;
+      box-shadow: none;
+    }
+
+    .toolbar-actions .secondary {
+      background: var(--surface-2);
+      border-color: transparent;
+      color: var(--ink);
+    }
+
+    .toolbar-actions .secondary:hover {
+      background: var(--brand-soft);
+      color: var(--brand-strong);
+    }
+
+    body.dark .toolbar-actions .secondary:hover {
+      color: var(--ink);
+    }
+
+    .toolbar-branch label { width: 100%; }
+    .toolbar-branch input { flex: 1; min-width: 0; }
+
+    .comparison-table,
+    .summary-table {
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    .comparison-table th:first-child,
+    .comparison-table td:first-child { width: 23%; }
+
+    .comparison-table th:not(:first-child),
+    .comparison-table td:not(:first-child) { width: 15.4%; }
+
+    .summary-table th:first-child,
+    .summary-table td:first-child { width: 50%; }
+
+    @media (max-width: 620px) {
+      .toolbar {
+        position: relative;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .toolbar-branch {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .toolbar-menu {
+        flex: 0 0 auto;
+        width: auto;
+      }
+
+      .menu-toggle { width: 46px; min-width: 46px; }
+
+      .toolbar-actions {
+        width: min(252px, calc(100vw - 20px));
+      }
+
+      .toolbar-actions button { flex: none; }
+
+      .report {
+        width: calc(100% - 16px);
+        max-width: 100%;
+        padding: 12px;
+      }
+
+      .header { padding: 20px 18px; }
+      .header h1 { font-size: 22px; }
+      .header-meta { gap: 10px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .comparison-table,
+      .summary-table {
+        display: block;
+        table-layout: auto;
+      }
+
+      .comparison-table thead,
+      .summary-table thead { display: none; }
+
+      .comparison-table tbody,
+      .summary-table tbody {
+        display: grid;
+        gap: 9px;
+      }
+
+      .comparison-table tbody tr,
+      .summary-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+      }
+
+      .comparison-table tbody td,
+      .summary-table tbody td {
+        display: flex;
+        min-width: 0;
+        width: auto !important;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--surface-2);
+        font-size: 13px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      .comparison-table tbody td::before,
+      .summary-table tbody td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 600;
+      }
+
+      .comparison-table tbody td:first-child,
+      .summary-table tbody td:first-child { grid-column: 1 / -1; }
+
+      .comparison-table tbody td:first-child {
+        background: var(--brand-soft);
+        color: var(--brand-strong);
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .comparison-table tbody td:first-child::before,
+      .summary-table tbody td:first-child::before { display: none; }
+
+      .comparison-table tbody tr.total-row td {
+        background: var(--brand-soft);
+        color: var(--brand-strong);
+        font-weight: 800;
+      }
+
+      .summary-table tbody tr.empty-row {
+        display: block;
+      }
+
+      .summary-table tbody td[colspan] { display: block; }
+
+      .doctor-grid { grid-template-columns: minmax(0, 1fr); }
+      .doctor-card { min-width: 0; }
+      .doctor-head { gap: 5px; }
+      .doctor-name { width: 45%; }
+    }
+
+    @media (min-width: 621px) and (max-width: 900px) {
+      .toolbar {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .toolbar-branch { flex: 1 1 auto; }
+      .toolbar-menu { flex: 0 0 auto; }
+      .toolbar-actions { width: 230px; }
+      .toolbar-actions button { flex: none; }
+      .doctor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 380px) {
+      .report { padding: 9px; }
+      .kpis { gap: 8px; }
+      .kpi { min-height: 105px; }
+      .kpi strong { font-size: 28px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toolbar-actions:not([hidden]),
+      .toolbar-actions:not([hidden]) button,
+      .menu-toggle::after,
+      .menu-icon path {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      body.dark *,
+      body.dark *::before,
+      body.dark *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
-
-  <div class="toolbar no-print">
-    <button type="button" id="printBtn">طباعة النموذج</button>
-    <button type="button" id="clearBtn" class="secondary">مسح الحقول</button>
+  <div class="toolbar">
+    <div class="toolbar-branch">
+      <label>الفرع : 
+        <input id="reportBranch" type="text" value="" placeholder="اسم الفرع">
+      </label>
+    </div>
+    <div class="toolbar-menu">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="القائمة" title="القائمة" aria-haspopup="true" aria-expanded="false" aria-controls="toolbarActions">
+        <svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path class="menu-line-top" d="M4 7h16"></path>
+          <path class="menu-line-middle" d="M4 12h16"></path>
+          <path class="menu-line-bottom" d="M4 17h16"></path>
+        </svg>
+      </button>
+      <div class="toolbar-actions" id="toolbarActions" hidden>
+        <button class="secondary" id="resetBtn" type="button">استعادة المثال</button>
+        <button class="secondary" id="addDoctorBtn" type="button">+ إضافة طبيب</button>
+        <button class="secondary theme-toggle" id="themeToggle" type="button">☀️ الوضع الفاتح</button>
+        <button class="secondary theme-toggle" id="paletteToggle" type="button">🎨 الأزرق</button>
+        <button class="primary" id="printBtn" type="button">طباعة / حفظ PDF</button>
+      </div>
+    </div>
   </div>
 
-  <main class="sheet">
-    <header class="head">
-      <h1>نموذج المتابعة اليومية لأداء الطبيب</h1>
-      <p>نموذج لكل طبيب في نهاية يوم العمل</p>
+  <main class="report">
+    <header class="header">
+      <div><h1>تقرير الحملة الإعلانية</h1></div>
+      <div class="header-meta">
+        <div>الفرع : <input id="headerBranch" class="branch-input" type="text" value="" placeholder="اسم الفرع"></div>
+        <div>تاريخ التقرير : <input id="headerDate" class="date-picker" type="date" value="2026-12-09" aria-label="اختاري تاريخ التقرير"></div>
+      </div>
     </header>
 
-    <section>
-      <h3>بيانات يوم العمل</h3>
-
-      <div class="row">
-        <label class="field">
-          <span>التاريخ</span>
-          <input type="date" id="date">
-        </label>
-        <label class="field">
-          <span>اليوم</span>
-          <input type="text" id="dayName" placeholder="مثال: الأحد">
-        </label>
-        <label class="field">
-          <span>الفرع</span>
-          <input type="text" name="branch">
-        </label>
+    <section class="kpis" aria-label="ملخص الحملة">
+      <div class="kpi">
+        <strong id="totalNumbers">0</strong>
+        <span>إجمالي الأرقام</span>
       </div>
-
-      <label class="field">
-        <span>القسم</span>
-        <input type="text" name="department" placeholder="اكتبي اسم القسم">
-      </label>
-
-      <label class="field">
-        <span>اسم الطبيب</span>
-        <input type="text" name="doctor">
-      </label>
-
-      <label class="field">
-        <span>اسم المنسقة</span>
-        <input type="text" name="coordinator">
-      </label>
+      <div class="kpi">
+        <strong id="contactedNumbers">0</strong>
+        <span id="contactedPercent">تم التواصل (0.0%)</span>
+      </div>
+      <div class="kpi">
+        <strong id="notContactedNumbers">0</strong>
+        <span id="notContactedPercent">لم يتم التواصل (0.0%)</span>
+      </div>
+      <div class="kpi success">
+        <strong id="bookedNumbers">0</strong>
+        <span id="bookedPercent">إجمالي الحجوزات (0.0%)</span>
+      </div>
     </section>
 
-    <section>
-      <h3>مؤشرات الأداء</h3>
-      <div class="row four">
-        <label class="field">
-          <span>مبيعات اليوم (ر.س)</span>
-          <input type="number" min="0" name="sales">
-        </label>
-        <label class="field">
-          <span>عدد حجوزات اليوم</span>
-          <input type="number" min="0" name="bookingsToday">
-        </label>
-        <label class="field">
-          <span>عدد فواتير اليوم</span>
-          <input type="number" min="0" name="invoices">
-        </label>
-        <label class="field">
-          <span>عدد حجوزات الغد</span>
-          <input type="number" min="0" name="bookingsTomorrow">
-        </label>
-      </div>
+    <h2 class="section-title">المقارنة بين الأطباء (مرتبة حسب نسبة الحجز)</h2>
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>الطبيب</th>
+          <th>إجمالي الأرقام</th>
+          <th>تم التواصل</th>
+          <th>لم يتم التواصل</th>
+          <th>الحجوزات</th>
+          <th>نسبة الحجز</th>
+        </tr>
+      </thead>
+      <tbody id="comparisonBody"></tbody>
+    </table>
 
-      <label class="field">
-        <span>ملاحظات </span>
-        <textarea rows="6" name="reason"></textarea>
-      </label>
+    <h2 class="section-title">إجمالي حالات الأرقام (كل الأطباء)</h2>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>الحالة</th>
+          <th>العدد</th>
+          <th>النسبة من الإجمالي</th>
+        </tr>
+      </thead>
+      <tbody id="statusBody"></tbody>
+    </table>
+
+    <h2 class="section-title">التفاصيل لكل طبيب</h2>
+    <p class="section-hint">أضيفي الحالات لكل طبيب من زر «إضافة حالة». اكتبي «تم الحجز» لحساب نسبة الحجز تلقائيًا، و«لم يتم التواصل» لحساب الأرقام غير المتواصل معها.</p>
+    <div class="doctor-grid" id="doctorGrid"></div>
+
+    <section class="recommendations">
+      <h3>ملاحظات وتوصيات</h3>
+      <textarea class="editable-area" id="recommendationsText"></textarea>
+      <div class="print-recommendations" id="printRecommendations" aria-hidden="true"></div>
     </section>
   </main>
 
   <script>
-    // تعبئة تاريخ اليوم واسم اليوم تلقائيًا (يمكن تعديلهما)
-    const dateEl = document.getElementById('date');
-    const dayEl = document.getElementById('dayName');
-    const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    const legacyStatusKeys = [
+      ["booked", "تم الحجز"],
+      ["noAnswer", "لم يتم الرد"],
+      ["whatsapp", "تواصل / إرسال واتساب"],
+      ["closed", "مغلق / قفل الخط"],
+      ["repeated", "مكرر"],
+      ["other", "أسباب أخرى"],
+      ["noContact", "لم يتم التواصل"]
+    ];
 
-    function setDay() {
-      if (!dateEl.value) return;
-      dayEl.value = days[new Date(dateEl.value + 'T00:00:00').getDay()];
+    const exampleDoctors = [
+      { name: "د. الطبيب الأول", total: 0, statuses: [] },
+      { name: "د. الطبيب الثاني", total: 0, statuses: [] },
+      { name: "د. الطبيب الثالث", total: 0, statuses: [] },
+      { name: "د. الطبيب الرابع", total: 0, statuses: [] },
+      { name: "د. الطبيب الخامس", total: 0, statuses: [] }
+    ];
+
+    let doctors = loadDoctors();
+    let animateInitialCards = true;
+    let nextAnimatedDoctorIndex = null;
+
+    function loadDoctors() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("campaignDoctorsV3"));
+        if (Array.isArray(saved)) return saved;
+
+        const previous = JSON.parse(localStorage.getItem("campaignDoctorsV2"));
+        if (Array.isArray(previous) && previous.length) {
+          return previous.map(doctor => ({
+            name: doctor.name || "",
+            total: numberValue(doctor.total),
+            statuses: Array.isArray(doctor.statuses)
+              ? doctor.statuses
+              : legacyStatusKeys
+                .filter(([key]) => numberValue(doctor[key]) > 0)
+                .map(([key, name]) => ({ name, count: numberValue(doctor[key]) }))
+          }));
+        }
+      } catch (_) {}
+      return structuredClone(exampleDoctors);
     }
 
-    const t = new Date();
-    dateEl.value = [t.getFullYear(),
-      String(t.getMonth() + 1).padStart(2, '0'),
-      String(t.getDate()).padStart(2, '0')].join('-');
-    setDay();
-    dateEl.addEventListener('change', setDay);
+    function saveDoctors() {
+      localStorage.setItem("campaignDoctorsV3", JSON.stringify(doctors));
+    }
 
-    document.getElementById('printBtn').addEventListener('click', () => window.print());
+    function numberValue(value) {
+      const number = Number(value);
+      return Number.isFinite(number) && number >= 0 ? Math.round(number) : 0;
+    }
 
-    document.getElementById('clearBtn').addEventListener('click', () => {
-      document.querySelectorAll('input, textarea').forEach(el => { el.value = ''; });
+    function percent(part, total) {
+      return total ? (part / total * 100).toFixed(1) + "%" : "0.0%";
+    }
+
+    function normalizeDoctor(doctor) {
+      return {
+        name: doctor.name || "",
+        total: numberValue(doctor.total),
+        statuses: Array.isArray(doctor.statuses)
+          ? doctor.statuses.map(status => ({
+              name: String(status.name || ""),
+              count: numberValue(status.count)
+            }))
+          : []
+      };
+    }
+
+    function normalizeStatusName(name) {
+      return String(name || "").trim().replace(/\s+/g, " ");
+    }
+
+    function statusCount(doctor, name) {
+      const target = normalizeStatusName(name);
+      return doctor.statuses.reduce((sum, status) =>
+        normalizeStatusName(status.name) === target ? sum + numberValue(status.count) : sum, 0);
+    }
+
+    function doctorBooked(doctor) {
+      return statusCount(doctor, "تم الحجز");
+    }
+
+    function doctorNoContact(doctor) {
+      return statusCount(doctor, "لم يتم التواصل");
+    }
+
+    function allStatusCount(name) {
+      return doctors.reduce((sum, doctor) => sum + statusCount(doctor, name), 0);
+    }
+
+    function doctorContacted(doctor) {
+      return Math.max(0, numberValue(doctor.total) - doctorNoContact(doctor));
+    }
+
+    function render(renderCards = true) {
+      doctors = doctors.map(normalizeDoctor);
+      saveDoctors();
+
+      const totals = {
+        total: doctors.reduce((sum, doctor) => sum + numberValue(doctor.total), 0),
+        booked: doctors.reduce((sum, doctor) => sum + doctorBooked(doctor), 0),
+        noContact: doctors.reduce((sum, doctor) => sum + doctorNoContact(doctor), 0),
+        contacted: doctors.reduce((sum, doctor) => sum + doctorContacted(doctor), 0)
+      };
+
+      document.getElementById("totalNumbers").textContent = totals.total;
+      document.getElementById("contactedNumbers").textContent = totals.contacted;
+      document.getElementById("notContactedNumbers").textContent = totals.noContact;
+      document.getElementById("bookedNumbers").textContent = totals.booked;
+      document.getElementById("contactedPercent").textContent =
+        `تم التواصل (${percent(totals.contacted, totals.total)})`;
+      document.getElementById("notContactedPercent").textContent =
+        `لم يتم التواصل (${percent(totals.noContact, totals.total)})`;
+      document.getElementById("bookedPercent").textContent =
+        `إجمالي الحجوزات (${percent(totals.booked, totals.total)})`;
+
+      const ranked = doctors
+        .map(doctor => ({
+          doctor,
+          rate: numberValue(doctor.total) ? doctorBooked(doctor) / numberValue(doctor.total) : 0
+        }))
+        .sort((a, b) => b.rate - a.rate);
+
+      document.getElementById("comparisonBody").innerHTML = ranked.map(({ doctor }) => `
+        <tr>
+          <td data-label="الطبيب">${escapeHtml(doctor.name || "طبيب")}</td>
+          <td data-label="إجمالي الأرقام">${numberValue(doctor.total)}</td>
+          <td data-label="تم التواصل">${doctorContacted(doctor)}</td>
+          <td data-label="لم يتم التواصل">${doctorNoContact(doctor)}</td>
+          <td data-label="الحجوزات">${doctorBooked(doctor)}</td>
+          <td data-label="نسبة الحجز">${percent(doctorBooked(doctor), numberValue(doctor.total))}</td>
+        </tr>
+      `).join("") + `
+        <tr class="total-row">
+          <td data-label="الطبيب">الإجمالي</td>
+          <td data-label="إجمالي الأرقام">${totals.total}</td>
+          <td data-label="تم التواصل">${totals.contacted}</td>
+          <td data-label="لم يتم التواصل">${totals.noContact}</td>
+          <td data-label="الحجوزات">${totals.booked}</td>
+          <td data-label="نسبة الحجز">${percent(totals.booked, totals.total)}</td>
+        </tr>
+      `;
+
+      const aggregateStatuses = new Map();
+      doctors.forEach(doctor => {
+        doctor.statuses.forEach(status => {
+          const label = normalizeStatusName(status.name);
+          if (!label) return;
+          const key = label.toLocaleLowerCase();
+          const existing = aggregateStatuses.get(key);
+          aggregateStatuses.set(key, {
+            label: existing ? existing.label : label,
+            count: (existing ? existing.count : 0) + numberValue(status.count)
+          });
+        });
+      });
+
+      document.getElementById("statusBody").innerHTML = aggregateStatuses.size
+        ? [...aggregateStatuses.values()].map(({ label, count }) => `
+            <tr>
+              <td data-label="الحالة">${escapeHtml(label)}</td>
+              <td data-label="العدد">${count}</td>
+              <td data-label="النسبة من الإجمالي">${percent(count, totals.total)}</td>
+            </tr>
+          `).join("")
+        : `<tr class="empty-row"><td colspan="3">أضيفي الحالات من بطاقة كل طبيب</td></tr>`;
+
+      if (renderCards) {
+        renderDoctorCards(ranked[0]?.doctor);
+      } else {
+        document.querySelectorAll("[data-contacted-count]").forEach(element => {
+          const index = Number(element.dataset.contactedCount);
+          if (doctors[index]) element.textContent = doctorContacted(doctors[index]);
+        });
+        document.querySelectorAll(".doctor-card").forEach((card, index) => {
+          card.classList.toggle("best", doctors[index] === ranked[0]?.doctor);
+        });
+      }
+      renderRecommendations(ranked[0]?.doctor, totals);
+    }
+
+    function renderDoctorCards(bestDoctor) {
+      const grid = document.getElementById("doctorGrid");
+      grid.innerHTML = doctors.map((doctor, index) => `
+        <article class="doctor-card ${doctor === bestDoctor ? "best" : ""} ${
+          animateInitialCards || index === nextAnimatedDoctorIndex ? "entering" : ""
+        }">
+          <div class="doctor-head">
+            <input class="doctor-name" data-doctor-index="${index}" data-field="name" value="${escapeAttribute(doctor.name)}" aria-label="اسم الطبيب">
+            <div class="doctor-total">
+              رقم
+              <input class="number-input" data-doctor-index="${index}" data-field="total" type="number" inputmode="numeric" min="0" step="1" value="${numberValue(doctor.total)}" aria-label="إجمالي أرقام الطبيب">
+            </div>
+            <button class="remove-doctor" type="button" data-remove="${index}" title="حذف الطبيب">×</button>
+          </div>
+          <div class="status-grid">
+            ${doctor.statuses.map((status, statusIndex) => `
+              <div class="status-entry">
+                <input class="status-name" data-doctor-index="${index}" data-status-index="${statusIndex}" data-field="statusName" type="text" value="${escapeAttribute(status.name)}" placeholder="اسم الحالة" aria-label="اسم الحالة">
+                <input class="number-input" data-doctor-index="${index}" data-status-index="${statusIndex}" data-field="statusCount" type="number" inputmode="numeric" min="0" step="1" value="${numberValue(status.count)}" aria-label="عدد الحالة">
+                <button class="remove-status" type="button" data-remove-status="${index}" data-status-index="${statusIndex}" title="حذف الحالة" aria-label="حذف الحالة">×</button>
+              </div>
+            `).join("")}
+            <button class="add-status" type="button" data-add-status="${index}">+ إضافة حالة</button>
+            <div class="contact-summary">تم التواصل <span class="rate-badge" data-contacted-count="${index}">${doctorContacted(doctor)}</span></div>
+          </div>
+        </article>
+      `).join("");
+      animateInitialCards = false;
+      nextAnimatedDoctorIndex = null;
+    }
+
+    function renderRecommendations(bestDoctor, totals) {
+      const text = document.getElementById("recommendationsText");
+      if (text.dataset.userEdited !== "true" || !text.value) {
+        const weakest = [...doctors].sort((a, b) => {
+          const aRate = numberValue(a.total) ? doctorBooked(a) / numberValue(a.total) : 0;
+          const bRate = numberValue(b.total) ? doctorBooked(b) / numberValue(b.total) : 0;
+          return aRate - bRate;
+        })[0];
+        const whatsapp = allStatusCount("تواصل / إرسال واتساب");
+        const repeated = allStatusCount("مكرر");
+        text.value =
+          `1. أفضل أداء: ${bestDoctor?.name || "غير محدد"} بأعلى نسبة حجز (${percent(doctorBooked(bestDoctor || { statuses: [] }), numberValue(bestDoctor?.total))}) بواقع ${doctorBooked(bestDoctor || { statuses: [] })} حجوزات.\n` +
+          `2. أضعف نتيجة: ${weakest?.name || "غير محدد"} — يوصى بإعادة مراجعة توزيع الأرقام والأوقات المناسبة للاتصال.\n` +
+          `3. أرقام لم يتم التواصل معها (${totals.noContact} رقم): يوصى بإتمام التواصل معها في أقرب وقت.\n` +
+          `4. الأرقام المكررة (${repeated} رقم): يفضل مراجعة فلترة الأرقام قبل التوزيع.\n` +
+          `5. حالات التواصل عبر واتساب (${whatsapp} حالة): تحتاج متابعة لتحويلها إلى حجوزات.`;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function escapeAttribute(value) {
+      return escapeHtml(value).replaceAll('"', "&quot;");
+    }
+
+    document.getElementById("doctorGrid").addEventListener("input", event => {
+      const input = event.target;
+      if (input.dataset.doctorIndex === undefined) return;
+      const doctorIndex = Number(input.dataset.doctorIndex);
+      const field = input.dataset.field;
+      const statusIndex = input.dataset.statusIndex === undefined
+        ? null
+        : Number(input.dataset.statusIndex);
+      if (field === "name") {
+        doctors[doctorIndex].name = input.value;
+      } else if (field === "total") {
+        doctors[doctorIndex].total = numberValue(input.value);
+      } else if (statusIndex !== null && field === "statusName") {
+        doctors[doctorIndex].statuses[statusIndex].name = input.value;
+      } else if (statusIndex !== null && field === "statusCount") {
+        doctors[doctorIndex].statuses[statusIndex].count = numberValue(input.value);
+      } else {
+        return;
+      }
+      render(false);
     });
+
+    document.getElementById("doctorGrid").addEventListener("focusin", event => {
+      if (event.target.matches('input[type="number"]')) event.target.select();
+    });
+
+    document.getElementById("doctorGrid").addEventListener("click", event => {
+      const removeStatus = event.target.closest("[data-remove-status]");
+      if (removeStatus) {
+        doctors[Number(removeStatus.dataset.removeStatus)].statuses.splice(
+          Number(removeStatus.dataset.statusIndex), 1
+        );
+        render();
+        return;
+      }
+
+      const addStatus = event.target.closest("[data-add-status]");
+      if (addStatus) {
+        const doctorIndex = Number(addStatus.dataset.addStatus);
+        doctors[doctorIndex].statuses.push({ name: "", count: 0 });
+        const statusIndex = doctors[doctorIndex].statuses.length - 1;
+        render();
+        requestAnimationFrame(() => {
+          const nameInput = document.querySelector(
+            `[data-doctor-index="${doctorIndex}"][data-status-index="${statusIndex}"][data-field="statusName"]`
+          );
+          if (nameInput) nameInput.focus();
+        });
+        return;
+      }
+
+      const removeDoctor = event.target.closest("[data-remove]");
+      if (!removeDoctor) return;
+      doctors.splice(Number(removeDoctor.dataset.remove), 1);
+      render();
+    });
+
+    document.getElementById("addDoctorBtn").addEventListener("click", () => {
+      nextAnimatedDoctorIndex = doctors.length;
+      doctors.push({
+        name: "طبيب جديد",
+        total: 0,
+        statuses: []
+      });
+      render();
+    });
+
+    function syncPrintRecommendations() {
+      document.getElementById("printRecommendations").textContent =
+        document.getElementById("recommendationsText").value;
+    }
+
+    window.addEventListener("beforeprint", syncPrintRecommendations);
+    document.getElementById("printBtn").addEventListener("click", () => {
+      syncPrintRecommendations();
+      window.print();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("هل تريد استعادة بيانات المثال؟")) return;
+      doctors = structuredClone(exampleDoctors);
+      localStorage.removeItem("campaignDoctors");
+      localStorage.removeItem("campaignDoctorsV2");
+      localStorage.removeItem("campaignDoctorsV3");
+      render();
+    });
+
+    document.getElementById("recommendationsText").addEventListener("input", event => {
+      event.target.dataset.userEdited = "true";
+    });
+
+    const headerDate = document.getElementById("headerDate");
+    const reportBranch = document.getElementById("reportBranch");
+    const headerBranch = document.getElementById("headerBranch");
+
+    const savedDate = localStorage.getItem("campaignReportDate");
+    if (savedDate && /^\d{4}-\d{2}-\d{2}$/.test(savedDate)) {
+      headerDate.value = savedDate;
+    } else {
+      localStorage.setItem("campaignReportDate", headerDate.value);
+    }
+
+    const savedBranch = localStorage.getItem("campaignBranch");
+    if (savedBranch) {
+      reportBranch.value = savedBranch;
+      headerBranch.value = savedBranch;
+    }
+
+    headerDate.addEventListener("input", () => {
+      localStorage.setItem("campaignReportDate", headerDate.value);
+    });
+    reportBranch.addEventListener("input", () => {
+      headerBranch.value = reportBranch.value;
+      localStorage.setItem("campaignBranch", reportBranch.value);
+    });
+    headerBranch.addEventListener("input", () => {
+      reportBranch.value = headerBranch.value;
+      localStorage.setItem("campaignBranch", headerBranch.value);
+    });
+
+    const menuToggle = document.getElementById("menuToggle");
+    const toolbarActions = document.getElementById("toolbarActions");
+
+    function setMenuOpen(isOpen) {
+      toolbarActions.hidden = !isOpen;
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenuOpen(toolbarActions.hidden);
+    });
+
+    toolbarActions.addEventListener("click", event => {
+      if (event.target.closest("button")) setMenuOpen(false);
+    });
+
+    document.addEventListener("click", event => {
+      if (!event.target.closest(".toolbar-menu")) setMenuOpen(false);
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && !toolbarActions.hidden) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("campaignTheme");
+    const initialTheme = savedTheme || "dark";
+
+    function applyTheme(theme) {
+      document.body.classList.toggle("dark", theme === "dark");
+      themeToggle.textContent = theme === "dark" ? "☀️ الوضع الفاتح" : "🌙 الوضع الداكن";
+      themeToggle.setAttribute("aria-label", theme === "dark" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
+      localStorage.setItem("campaignTheme", theme);
+    }
+
+    applyTheme(initialTheme);
+    themeToggle.addEventListener("click", () => {
+      applyTheme(document.body.classList.contains("dark") ? "light" : "dark");
+    });
+
+    const palettes = [
+      { id: "blue", label: "الأزرق" },
+      { id: "teal", label: "التركواز" },
+      { id: "purple", label: "البنفسجي" }
+    ];
+    const paletteToggle = document.getElementById("paletteToggle");
+
+    function applyPalette(paletteId) {
+      document.body.classList.remove("palette-teal", "palette-purple");
+      if (paletteId === "teal") document.body.classList.add("palette-teal");
+      if (paletteId === "purple") document.body.classList.add("palette-purple");
+
+      const palette = palettes.find(item => item.id === paletteId) || palettes[0];
+      paletteToggle.textContent = `🎨 ${palette.label}`;
+      paletteToggle.setAttribute("aria-label", `تغيير اللون الحالي: ${palette.label}`);
+      localStorage.setItem("campaignPalette", palette.id);
+    }
+
+    applyPalette(localStorage.getItem("campaignPalette") || "blue");
+    paletteToggle.addEventListener("click", () => {
+      const currentId = localStorage.getItem("campaignPalette") || "blue";
+      const currentIndex = palettes.findIndex(item => item.id === currentId);
+      applyPalette(palettes[(currentIndex + 1) % palettes.length].id);
+    });
+
+    render();
   </script>
 </body>
 </html>
