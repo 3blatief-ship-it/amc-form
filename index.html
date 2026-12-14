@@ -399,6 +399,47 @@ input:focus, textarea:focus {
 }
 
 .hint { margin: 0 0 8px; font-size: 13px; }
+.attachment-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.attachment-actions button { min-width: 0; }
+.attachment-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.attachment-preview figure {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid rgba(var(--accent-rgb), .16);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .72);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.attachment-preview img {
+  display: block;
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.attachment-preview figcaption {
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.attachment-details .field { margin: 8px 0 0; }
+.attachment-details input { height: 40px; }
+.attachment-preview button {
+  min-height: 36px;
+  margin-top: 8px;
+  padding: 5px 12px;
+}
+.attachment-error { color: #a33b37; }
 .sheet > section:last-child { padding-bottom: 28px; }
 
 @keyframes sheetEnter {
@@ -658,6 +699,92 @@ input:focus, textarea:focus {
     print-color-adjust: exact;
   }
 
+  .attachment-preview {
+    grid-template-columns: 1fr;
+    gap: 5mm;
+  }
+
+  .attachments-section {
+    break-inside: auto;
+    page-break-inside: auto;
+    page-break-after: auto;
+  }
+
+  .attachment-preview figure {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "photo"
+      "details"
+      "caption";
+    gap: 3mm;
+    align-items: start;
+    padding: 3mm;
+    border: 1px solid #cbd8d4;
+    border-radius: 3mm;
+    background: #fff;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .attachment-preview img {
+    grid-area: photo;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 235mm;
+    margin: 0 auto;
+    padding: 2mm;
+    border: 1px solid #e0e7e4;
+    border-radius: 2mm;
+    background: #f7faf9;
+  }
+
+  .attachment-preview figcaption {
+    grid-area: caption;
+    margin: 0;
+    color: #64746e;
+    font-size: 9px;
+  }
+
+  .attachment-details {
+    grid-area: details;
+    align-self: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3mm 5mm;
+  }
+
+  .attachment-details .field {
+    margin: 0;
+  }
+
+  .attachment-details .field span {
+    color: #40564f;
+    font-size: 10px;
+  }
+
+  .attachment-details input {
+    height: 9mm;
+    padding: 1.5mm 2mm;
+    border: 1px solid #cbd8d4;
+    border-radius: 2mm;
+    background: #fff;
+    box-shadow: none;
+    color: #183a46;
+    font-size: 11px;
+  }
+
+  .attachment-details input:focus {
+    outline: none;
+    border-color: #cbd8d4;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .attachment-details input::placeholder { color: transparent; }
+
   section,
   .head,
   .row,
@@ -748,6 +875,19 @@ input:focus, textarea:focus {
         <textarea rows="6" name="reason"></textarea>
       </label>
     </section>
+
+    <section class="attachments-section">
+      <h3 data-step="٣">مرفقات ملفات العملاء </h3>
+      <p class="hint">صوّر المستند أو اختر صورة من جهازك. ستظهر المرفقات عند طباعة النموذج.</p>
+      <div class="attachment-actions no-print">
+        <button type="button" id="cameraBtn">تصوير المستند</button>
+        <button type="button" id="chooseImagesBtn" class="secondary">اختيار صور</button>
+        <input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+        <input type="file" id="imagesInput" accept="image/*" multiple hidden>
+      </div>
+      <p id="attachmentError" class="hint attachment-error" role="status" aria-live="polite"></p>
+      <div id="attachmentPreview" class="attachment-preview"></div>
+    </section>
   </main>
 
   <div class="toolbar action-toolbar no-print">
@@ -773,10 +913,91 @@ input:focus, textarea:focus {
     setDay();
     dateEl.addEventListener('change', setDay);
 
+    const cameraInput = document.getElementById('cameraInput');
+    const imagesInput = document.getElementById('imagesInput');
+    const attachmentPreview = document.getElementById('attachmentPreview');
+    const attachmentError = document.getElementById('attachmentError');
+    const attachments = [];
+
+    document.getElementById('cameraBtn').addEventListener('click', () => cameraInput.click());
+    document.getElementById('chooseImagesBtn').addEventListener('click', () => imagesInput.click());
+
+    function addAttachments(files) {
+      attachmentError.textContent = '';
+      Array.from(files).forEach(file => {
+        if (!file.type.startsWith('image/')) {
+          attachmentError.textContent = 'يمكن إرفاق الصور فقط.';
+          return;
+        }
+
+        const attachment = { url: URL.createObjectURL(file) };
+        attachments.push(attachment);
+
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        image.src = attachment.url;
+        image.alt = file.name;
+
+        const caption = document.createElement('figcaption');
+        caption.textContent = file.name;
+
+        const details = document.createElement('div');
+        details.className = 'attachment-details';
+
+        function createDetailField(labelText, placeholder, maxLength) {
+          const label = document.createElement('label');
+          label.className = 'field';
+
+          const text = document.createElement('span');
+          text.textContent = labelText;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.maxLength = maxLength;
+          input.placeholder = placeholder;
+          input.autocomplete = 'off';
+
+          label.append(text, input);
+          return label;
+        }
+
+        details.append(
+          createDetailField('اسم المريض', 'اكتب اسم المريض', 100),
+          createDetailField('ملاحظات قصيرة', 'أضف ملاحظة مختصرة', 160)
+        );
+
+        const removeButton = document.createElement('button');
+        removeButton.type = 'button';
+        removeButton.className = 'secondary no-print';
+        removeButton.textContent = 'حذف الصورة';
+        removeButton.addEventListener('click', () => {
+          URL.revokeObjectURL(attachment.url);
+          attachments.splice(attachments.indexOf(attachment), 1);
+          figure.remove();
+        });
+
+        figure.append(image, caption, details, removeButton);
+        attachmentPreview.appendChild(figure);
+      });
+    }
+
+    cameraInput.addEventListener('change', () => {
+      addAttachments(cameraInput.files);
+      cameraInput.value = '';
+    });
+    imagesInput.addEventListener('change', () => {
+      addAttachments(imagesInput.files);
+      imagesInput.value = '';
+    });
+
     document.getElementById('printBtn').addEventListener('click', () => window.print());
 
     document.getElementById('clearBtn').addEventListener('click', () => {
       document.querySelectorAll('input, textarea').forEach(el => { el.value = ''; });
+      attachments.forEach(attachment => URL.revokeObjectURL(attachment.url));
+      attachments.length = 0;
+      attachmentPreview.replaceChildren();
+      attachmentError.textContent = '';
     });
 
     const sheet = document.querySelector('.sheet');
